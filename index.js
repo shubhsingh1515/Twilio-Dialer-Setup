@@ -4,6 +4,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 
 const router = require("./src/router");
+require("dotenv").config();
 
 // Create Express webapp
 const app = express();

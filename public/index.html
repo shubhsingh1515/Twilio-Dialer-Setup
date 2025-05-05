@@ -2,61 +2,127 @@
 <html>
   <head>
     <title>Twilio Voice JavaScript SDK Quickstart</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <header>
-      <h1>Twilio Voice JavaScript SDK Quickstart</h1>
-      <button id="startup-button">Start up the Device</button>
-    </header>
-    <main id="controls">
-      <section class="left-column" id="info">
-        <h2>Your Device Info</h2>
-        <div id="client-name"></div>
-        <div id="output-selection" class="hide">
-          <label>Ringtone Devices</label>
-          <select id="ringtone-devices" multiple></select>
-          <label>Speaker Devices</label>
-          <select id="speaker-devices" multiple></select
-          ><br />
-          <button id="get-devices">Seeing "Unknown" devices?</button>
-        </div>
-      </section>
-      <section class="center-column">
-        <h2 class="instructions">Make a Call</h2>
-        <div id="call-controls" class="hide">
-          <form>
-            <label for="phone-number"
-              >Enter a phone number or client name</label
-            >
-            <input id="phone-number" type="text" placeholder="+15552221234" />
-            <button id="button-call" type="submit">Call</button>
-          </form>
-          <button id="button-hangup-outgoing" class="hide">Hang Up</button>
-          <div id="incoming-call" class="hide">
-            <h2>Incoming Call Controls</h2>
-            <p class="instructions">
-              Incoming Call from <span id="incoming-number"></span>
-            </p>
-            <button id="button-accept-incoming">Accept</button>
-            <button id="button-reject-incoming">Reject</button>
-            <button id="button-hangup-incoming" class="hide">Hangup</button>
-          </div>
-          <div id="volume-indicators" class="hide">
-            <label>Mic Volume</label>
-            <div id="input-volume"></div>
-            <br /><br />
-            <label>Speaker Volume</label>
-            <div id="output-volume"></div>
-          </div>
-        </div>
-      </section>
-      <section class="right-column">
-        <h2>Event Log</h2>
-        <div class="hide" id="log"></div>
-      </section>
-    </main>
+    <div class="container">
+      <header>
+        <h1
+          style="
+            background: linear-gradient(to right, #cb11b2, #2575fc);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          "
+        >
+          Webfymedia Dialer Dashboard
+        </h1>
 
+        <div class="device-control">
+          <button id="startup-button" class="btn-primary">
+            Start up the Device
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Left Column - Device Info -->
+        <section class="card device-info">
+          <h2>Your Device Info</h2>
+          <div id="client-name" class="client-name"></div>
+          <div id="output-selection">
+            <div class="form-group">
+              <label>Ringtone Devices</label>
+              <select
+                id="ringtone-devices"
+                multiple
+                class="form-select"
+              ></select>
+            </div>
+            <div class="form-group">
+              <label>Speaker Devices</label>
+              <select
+                id="speaker-devices"
+                multiple
+                class="form-select"
+              ></select>
+            </div>
+            <button id="get-devices" class="btn-secondary">
+              Refresh Devices
+            </button>
+          </div>
+        </section>
+
+        <!-- Center Column - Call Controls -->
+        <section class="card call-controls">
+          <h2>Make a Call</h2>
+          <div id="call-controls">
+            <form class="call-form">
+              <div class="form-group">
+                <label for="phone-number"
+                  >Enter a phone number or client name</label
+                >
+                <input
+                  id="phone-number"
+                  type="text"
+                  placeholder="+15552221234"
+                  class="form-input"
+                />
+              </div>
+              <button
+                id="button-call"
+                type="submit"
+                class="btn-primary call-btn"
+              >
+                Call
+              </button>
+            </form>
+            <button id="button-hangup-outgoing" class="btn-danger hangup-btn">
+              Hang Up
+            </button>
+
+            <div id="incoming-call" class="incoming-call">
+              <h3>Incoming Call</h3>
+              <p>From <span id="incoming-number"></span></p>
+              <div class="call-actions">
+                <button id="button-accept-incoming" class="btn-success">
+                  Accept
+                </button>
+                <button id="button-reject-incoming" class="btn-danger">
+                  Reject
+                </button>
+              </div>
+            </div>
+
+            <div id="volume-indicators" class="volume-indicators">
+              <div class="volume-meter">
+                <label>Mic Volume</label>
+                <div id="input-volume" class="volume-bar"></div>
+              </div>
+              <div class="volume-meter">
+                <label>Speaker Volume</label>
+                <div id="output-volume" class="volume-bar"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column - Event Log -->
+        <section class="card event-log">
+          <h2>Event Log</h2>
+          <div id="log" class="log-container"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Keep all original JavaScript includes -->
     <script src="//ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script type="text/javascript" src="twilio.min.js"></script>
     <script src="quickstart.js"></script>
